@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainRoyan</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#d6d6d6;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+}
+
+/* GRILLE 2x2 */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:16px;
+}
+
+/* MOBILE = 1 COLONNE */
+@media(max-width:850px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+.card{
+  background:#fff;
+  width:380px;
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.title{
+  font-weight:bold;
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  font-size:14px;
+  color:#555;
+  margin-bottom:10px;
+}
+
+.content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.info{
+  font-size:14px;
+}
+
+.price{
+  font-size:22px;
+  font-weight:bold;
+  margin:6px 0;
+}
+
+.paypal{
+  display:inline-block;
+  margin-top:6px;
+  padding:8px 12px;
+  background:#0070ba;
+  color:#fff;
+  text-decoration:none;
+  border-radius:6px;
+  font-size:13px;
+}
+
+.paypal:hover{
+  background:#005ea6;
+}
+
+.thumb{
+  width:90px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* OVERLAY IMAGE */
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.overlay img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid">
+
+<!-- ORCALEDON -->
+<div class="card">
+  <div class="title">Brainrot · Secret · Orcaledon · 750–999 M/s</div>
+  <div class="subtitle">Orcaledon | Radioactive · 980M/S | Fast Delivery ✅</div>
+  <div class="content">
+    <div class="info">
+      <div>RayanRayan5701 ✔</div>
+      <div class="price">50 €</div>
+      <div>⏱ 20 min</div>
+      <a class="paypal" href="https://www.paypal.com/paypalme/RayanRayan5701/50">💳 PayPal</a>
+    </div>
+    <img class="thumb" src="https://assetsdelivery.eldorado.gg/v7/_offers-v2_/ed433df8-64ab-4c8c-9921-d57456c296b7_Offer_20260110204215_2628620Large.jpeg?w=255">
+  </div>
+</div>
+
+<!-- GINGER -->
+<div class="card">
+  <div class="title">Ginger Sekolah · Secret · 900 M/s</div>
+  <div class="subtitle">Ginger Sekolah | 900M/S | Fast Delivery ✅</div>
+  <div class="content">
+    <div class="info">
+      <div>RayanRayan5701 ✔</div>
+      <div class="price">40 €</div>
+      <div>⏱ 20 min</div>
+      <a class="paypal" href="https://www.paypal.com/paypalme/RayanRayan5701/40">💳 PayPal</a>
+    </div>
+    <img class="thumb" src="https://assetsdelivery.eldorado.gg/v7/_offers-v2_/289e0cbc-d5b1-44ac-899a-900319304d5c_Offer_20260116065745_1663765Large.jpg?w=255">
+  </div>
+</div>
+
+<!-- SWAGGY -->
+<div class="card">
+  <div class="title">Swaggy Bros · Secret · 970 M/s</div>
+  <div class="subtitle">Swaggy Bros | 970M/S | Fast Delivery ✅</div>
+  <div class="content">
+    <div class="info">
+      <div>RayanRayan5701 ✔</div>
+      <div class="price">45 €</div>
+      <div>⏱ 20 min</div>
+      <a class="paypal" href="https://www.paypal.com/paypalme/RayanRayan5701/45">💳 PayPal</a>
+    </div>
+    <img class="thumb" src="https://assetsdelivery.eldorado.gg/v7/_offers-v2_/8d439abf-f76b-4e09-b6c9-10d751e32315_Offer_20260111192318_6488280Large.png?w=255">
+  </div>
+</div>
+
+<!-- TACO -->
+<div class="card">
+  <div class="title">🚨  · Taco Combi · 831 M/s</div>
+  <div class="subtitle">🌮 Taco Combination | Instant Delivery 🔥</div>
+  <div class="content">
+    <div class="info">
+      <div>RayanRayan5701 ✔</div>
+      <div class="price">37 €</div>
+      <div>⏱ 20 min</div>
+      <a class="paypal" href="https://www.paypal.com/paypalme/RayanRayan5701/37">💳 PayPal</a>
+    </div>
+    <img class="thumb" src="https://assetsdelivery.eldorado.gg/v7/_offers-v2_/e949487b-5188-4a4c-a752-935ca64d0fa6_Offer_20260108140528_1685890Large.jpeg?w=255">
+  </div>
+</div>
+
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay">
+  <img id="overlayImg">
+</div>
+
+<script>
+const overlay=document.getElementById('overlay');
+const overlayImg=document.getElementById('overlayImg');
+
+document.querySelectorAll('.thumb').forEach(img=>{
+  img.onclick=()=>{
+    overlayImg.src=img.src.replace('?w=255','');
+    overlay.style.display='flex';
+  }
+});
+overlay.onclick=()=>overlay.style.display='none';
+</script>
+
+</body>
+</html>
